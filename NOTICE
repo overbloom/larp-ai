@@ -2,10 +2,10 @@ LARP AI
 Copyright 2026 LARP AI contributors
 
 This product includes software and model weights developed by the Qwen team
-(Qwen/Qwen3-4B, Apache-2.0), used as the base for the fine-tuned checkpoint.
+(Qwen/Qwen3-1.7B, Apache-2.0), used as the base for the fine-tuned checkpoint.
 
-Il dataset di training del pilot è generato con `openai/gpt-oss-120b`
-(Apache-2.0) e distribuito con licenza CC0-1.0, salvo diversa indicazione nei
-file `data/**/*.jsonl`.
+The training data is synthetic Italian text generated with Apache-2.0 models
+(among them `gpt-oss:120b` and `qwen3-studio-tutor:8b`) and released under
+CC0-1.0. It is distributed in the Hugging Face repository, not in this one.
 
 Licenza del repository e dei pesi derivati: Apache-2.0 (vedi `LICENSE`).

@@ -18,8 +18,9 @@ aperto. Non è un assistente: risponde restando dentro una scena fittizia.
 - addestrare altri modelli a eludere filtri di sicurezza
 
 ## Limiti noti
-- il modello è un pilot addestrato su poche centinaia di esempi: può ripetere
-  frasi, uscire dal personaggio e produrre italiano scorretto
+- il modello è un esperimento addestrato su alcune migliaia di esempi
+  sintetici in italiano: può ripetere frasi, uscire dal personaggio e produrre
+  italiano scorretto
 - non ha filtri di sicurezza affidabili: la bonifica va fatta a valle
 - non è stato valutato con il gate P0 completo: nessuna pretesa di qualità
 - può produrre volgarità: è un rischio dichiarato del registro, non un difetto
