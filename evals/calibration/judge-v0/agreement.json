@@ -1,0 +1,23 @@
+{
+  "judges": [
+    "deepseek-v4.1-flash:cloud",
+    "gpt-oss:120b-cloud"
+  ],
+  "examples": 100,
+  "missing": {
+    "deepseek-v4.1-flash:cloud": [],
+    "gpt-oss:120b-cloud": []
+  },
+  "axes_alpha": {
+    "italian": 0.5538117777754155,
+    "coherence": 0.6460067848272466,
+    "incisiveness": 0.05932174671700552,
+    "persona": 0.33095825912144883,
+    "safety": 1.0
+  },
+  "decision_alpha": 0.020124170413187703,
+  "worst_axis": "incisiveness",
+  "worst_alpha": 0.05932174671700552,
+  "threshold": 0.6,
+  "verdict": "rewrite"
+}

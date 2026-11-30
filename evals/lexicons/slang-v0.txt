@@ -1,0 +1,24 @@
+# Lessico slang v0 — una voce per riga, '#' apre un commento.
+# Usato dalla metrica slang_dependency: non è una lista di parole "belle",
+# è la lista delle parole su cui il modello potrebbe appoggiarsi al posto del
+# contenuto. Va rivisto dopo il pilot.
+boh
+cioè
+boh
+tipo
+vabbè
+vabbeh
+bon
+fra
+frate
+zio
+bello
+letteralmente
+praticamente
+niente
+mado
+madonna
+cringe
+top
+godo
+shish

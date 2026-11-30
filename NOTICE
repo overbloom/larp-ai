@@ -1,0 +1,11 @@
+LARP AI
+Copyright 2026 LARP AI contributors
+
+This product includes software and model weights developed by the Qwen team
+(Qwen/Qwen3-4B, Apache-2.0), used as the base for the fine-tuned checkpoint.
+
+Il dataset di training del pilot è generato con `openai/gpt-oss-120b`
+(Apache-2.0) e distribuito con licenza CC0-1.0, salvo diversa indicazione nei
+file `data/**/*.jsonl`.
+
+Licenza del repository e dei pesi derivati: Apache-2.0 (vedi `LICENSE`).
