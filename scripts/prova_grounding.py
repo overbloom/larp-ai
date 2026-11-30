@@ -14,8 +14,24 @@ if hasattr(sys.stdout, "reconfigure"):
 
 STOPWORDS = frozenset(
     [
-        "che", "cosa", "ne", "pensi", "dimmi", "parlami", "di", "il", "la", "un",
-        "e", "per", "con", "come", "chi", "quanto", "fa", "ti",
+        "che",
+        "cosa",
+        "ne",
+        "pensi",
+        "dimmi",
+        "parlami",
+        "di",
+        "il",
+        "la",
+        "un",
+        "e",
+        "per",
+        "con",
+        "come",
+        "chi",
+        "quanto",
+        "fa",
+        "ti",
     ]
 )
 
@@ -38,11 +54,17 @@ PROMPTS = (
 
 
 def tokens(text: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOPWORDS and len(w) > 1 or w.isdigit()}
+    return {
+        w
+        for w in re.findall(r"[a-z0-9]+", text.lower())
+        if w not in STOPWORDS and len(w) > 1 or w.isdigit()
+    }
 
 
 def ask(prompt: str, model: str) -> str:
-    body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False}).encode()
+    body = json.dumps(
+        {"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False}
+    ).encode()
     request = urllib.request.Request(
         "http://127.0.0.1:11434/api/chat",
         data=body,

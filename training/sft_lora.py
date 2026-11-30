@@ -264,12 +264,8 @@ def main(argv: list[str] | None = None) -> int:
     meta_path = state_dir / "meta.json"
     if meta_path.exists() and not args.no_resume:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        model.load_adapter(
-            str(state_dir / "adapter"), adapter_name="default", is_trainable=True
-        )
-        optimiser.load_state_dict(
-            torch.load(state_dir / "optimiser.pt", map_location=args.device)
-        )
+        model.load_adapter(str(state_dir / "adapter"), adapter_name="default", is_trainable=True)
+        optimiser.load_state_dict(torch.load(state_dir / "optimiser.pt", map_location=args.device))
         for _ in range(meta["step"]):
             scheduler.step()
         global_step = meta["step"]
@@ -277,8 +273,7 @@ def main(argv: list[str] | None = None) -> int:
         start_epoch = meta["epoch"]
         start_seen = seen
         print(
-            f"riprendo da step {global_step}, epoca {start_epoch + 1}, "
-            f"{seen} microbatch già visti",
+            f"riprendo da step {global_step}, epoca {start_epoch + 1}, {seen} microbatch già visti",
             flush=True,
         )
 

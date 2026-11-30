@@ -48,9 +48,7 @@ def last_answer(row: dict) -> str:
 
 def measure(path: Path) -> None:
     rows = [
-        json.loads(line)
-        for line in path.read_text(encoding="utf-8").splitlines()
-        if line.strip()
+        json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
     ]
     per_category: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     for row in rows:

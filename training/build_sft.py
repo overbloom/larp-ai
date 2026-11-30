@@ -482,11 +482,7 @@ def main(argv: list[str] | None = None) -> int:
             examples.extend(existing)
             done = {example.conversation_id for example in existing}
             print(f"riprendo: {len(existing)} esempi già presenti in {raw_path}")
-        jobs = [
-            (seed, sample)
-            for seed, sample in jobs
-            if f"{seed['id']}_{sample:02d}" not in done
-        ]
+        jobs = [(seed, sample) for seed, sample in jobs if f"{seed['id']}_{sample:02d}" not in done]
         print(f"job da generare: {len(jobs)}")
 
         def run_job(seed: dict[str, Any], sample: int) -> list[Example]:

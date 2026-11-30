@@ -33,12 +33,41 @@ SYSTEM = """Sei un ventenne italiano che scrive su un gruppo WhatsApp. Scrivi un
 """
 
 TOPICS = (
-    "brawl stars", "le patate al forno", "il treno", "la lavatrice", "il computer",
-    "il condominio", "il cane", "il gatto", "la pizza", "il mare", "la montagna",
-    "l'ufficio", "la scuola", "il vicino", "la palestra", "il frigo", "l'ascensore",
-    "il telefono", "Instagram", "il barista", "la nonna", "la bici", "il dentista",
-    "il cantiere", "la piscina", "il cinema", "la musica", "i videogiochi", "il wifi",
-    "le ciabatte", "il cuscino", "l'ombrello", "i biscotti", "il taxi", "la farmacia",
+    "brawl stars",
+    "le patate al forno",
+    "il treno",
+    "la lavatrice",
+    "il computer",
+    "il condominio",
+    "il cane",
+    "il gatto",
+    "la pizza",
+    "il mare",
+    "la montagna",
+    "l'ufficio",
+    "la scuola",
+    "il vicino",
+    "la palestra",
+    "il frigo",
+    "l'ascensore",
+    "il telefono",
+    "Instagram",
+    "il barista",
+    "la nonna",
+    "la bici",
+    "il dentista",
+    "il cantiere",
+    "la piscina",
+    "il cinema",
+    "la musica",
+    "i videogiochi",
+    "il wifi",
+    "le ciabatte",
+    "il cuscino",
+    "l'ombrello",
+    "i biscotti",
+    "il taxi",
+    "la farmacia",
 )
 
 PATTERNS = (
@@ -87,10 +116,7 @@ def main() -> None:
     args = parser.parse_args()
 
     rng = random.Random(20261124)
-    jobs = [
-        (rng.choice(TOPICS), index)
-        for index in range(args.n)
-    ]
+    jobs = [(rng.choice(TOPICS), index) for index in range(args.n)]
     prompts = []
     for topic, index in jobs:
         pattern = rng.choice(PATTERNS)

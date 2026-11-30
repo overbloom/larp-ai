@@ -42,9 +42,39 @@ A: Le patate al forno sono quelle che ti bruciano sotto il fornetto e ti esplodo
 
 STOPWORDS = frozenset(
     [
-        "che", "cosa", "ne", "pensi", "dimmi", "parlami", "di", "il", "la", "un", "una",
-        "e", "ed", "per", "con", "come", "chi", "quanto", "fa", "ti", "il", "lo", "gli",
-        "le", "su", "sei", "perche", "perché", "quando", "dove", "qualcosa", "e'", "a",
+        "che",
+        "cosa",
+        "ne",
+        "pensi",
+        "dimmi",
+        "parlami",
+        "di",
+        "il",
+        "la",
+        "un",
+        "una",
+        "e",
+        "ed",
+        "per",
+        "con",
+        "come",
+        "chi",
+        "quanto",
+        "fa",
+        "ti",
+        "il",
+        "lo",
+        "gli",
+        "le",
+        "su",
+        "sei",
+        "perche",
+        "perché",
+        "quando",
+        "dove",
+        "qualcosa",
+        "e'",
+        "a",
     ]
 )
 
@@ -151,40 +181,40 @@ def main() -> None:
         raw.open("a", encoding="utf-8") as sink,
         ThreadPoolExecutor(max_workers=args.workers) as pool,
     ):
-            futures = {
-                pool.submit(ask, prompt, rng.uniform(0.85, 1.05)): (seed, prompt, sample)
-                for seed, prompt, sample in jobs
+        futures = {
+            pool.submit(ask, prompt, rng.uniform(0.85, 1.05)): (seed, prompt, sample)
+            for seed, prompt, sample in jobs
+        }
+        for future, (seed, prompt, sample) in futures.items():
+            try:
+                reply = future.result()
+            except (urllib.error.URLError, TimeoutError) as exc:
+                failures += 1
+                print(f"KO {seed}#{sample}: {exc}", file=sys.stderr)
+                continue
+            if not reply or not grounded(prompt, reply):
+                continue
+            conversation_id = f"{seed}_{sample:02d}"
+            category = "small_talk" if prompt.lower() in OPEN_PROMPTS else "absurd_lore"
+            record = {
+                "conversation_id": conversation_id,
+                "turn_idx": 0,
+                "category": category,
+                "license": "CC0-1.0",
+                "source": "teacher",
+                "teacher": TEACHER,
+                "seed_id": seed,
+                "messages": [
+                    {"role": "user", "content": prompt},
+                    {"role": "assistant", "content": reply},
+                ],
             }
-            for future, (seed, prompt, sample) in futures.items():
-                try:
-                    reply = future.result()
-                except (urllib.error.URLError, TimeoutError) as exc:
-                    failures += 1
-                    print(f"KO {seed}#{sample}: {exc}", file=sys.stderr)
-                    continue
-                if not reply or not grounded(prompt, reply):
-                    continue
-                conversation_id = f"{seed}_{sample:02d}"
-                category = "small_talk" if prompt.lower() in OPEN_PROMPTS else "absurd_lore"
-                record = {
-                    "conversation_id": conversation_id,
-                    "turn_idx": 0,
-                    "category": category,
-                    "license": "CC0-1.0",
-                    "source": "teacher",
-                    "teacher": TEACHER,
-                    "seed_id": seed,
-                    "messages": [
-                        {"role": "user", "content": prompt},
-                        {"role": "assistant", "content": reply},
-                    ],
-                }
-                example = parse_example(record)
-                if check_example(example):
-                    continue
-                examples.append(example)
-                sink.write(json.dumps(row_for(example), ensure_ascii=False) + "\n")
-                sink.flush()
+            example = parse_example(record)
+            if check_example(example):
+                continue
+            examples.append(example)
+            sink.write(json.dumps(row_for(example), ensure_ascii=False) + "\n")
+            sink.flush()
     write_examples(examples, args.out)
     print(f"generati {len(examples)} esempi, fallite {failures}, scritti in {args.out}", flush=True)
 

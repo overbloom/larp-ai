@@ -107,7 +107,11 @@ FAMILIES: dict[str, tuple[str, tuple[str, ...], tuple[str, ...], dict[str, tuple
         ),
         {
             "persona": ("quello delle chiavi", "il vicino del terzo piano", "tuo cugino"),
-            "azione": ("cercando le ciabatte", "guardando la lavatrice", "mangiando una pizza fredda"),
+            "azione": (
+                "cercando le ciabatte",
+                "guardando la lavatrice",
+                "mangiando una pizza fredda",
+            ),
             "oggetto": ("il telecomando", "il frigo", "l'ascensore"),
         },
     ),
